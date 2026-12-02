@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مؤسسة الشافعي للمحاماة والاستشارات القانونية</title>
-<meta name="description" content="مؤسسة الشافعي للمحاماة والاستشارات القانونية، يقودها الأستاذ علي صديق الشافعي. استشارات قانونية، متابعة قضايا، صياغة عقود، وترافع أمام المحاكم.">
+<meta name="description" content="مؤسسة الشافعي للمحاماة والاستشارات القانونية، يقودها الأستاذ علي صديق الشافعي. محاماة · استشارات قانونية · متابعة قضايا">
 <style>
 :root {
     --ink: #f0e6cf;
@@ -86,6 +86,11 @@ dialog {
     padding: 22px 26px; text-align: center; font-family: inherit;
 }
 dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+.consult { display: grid; gap: 10px; min-width: min(320px, 80vw); text-align: right; }
+.consult input, .consult select, .consult textarea { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--gold-soft); background: #0f0c09; color: var(--ink); width: 100%; }
+.consult input:focus, .consult select:focus, .consult textarea:focus { outline: 1px solid var(--gold); }
+.consult .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-actions { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
 dialog button { margin-top: 12px; padding: 8px 26px; border: 1px solid rgb(216 183 106 / 0.6); border-radius: 999px; background: transparent; color: #e9cf8f; font: inherit; cursor: pointer; }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -134,8 +139,21 @@ dialog button { margin-top: 12px; padding: 8px 26px; border: 1px solid rgb(216 1
         <div class="hero-line">محاماة · استشارات قانونية · متابعة قضايا</div>
         <button type="button" class="cta" id="book-btn">احجز استشارتك</button>
         <dialog id="book-dialog">
-            <p>زر تجريبي للعرض. حجز الاستشارات سيُفعَّل قريبًا.</p>
-            <button type="button" id="book-close">حسنًا</button>
+            <form method="post" action="https://shafei-law.onrender.com/consult" class="consult">
+                <h3 style="margin:0 0 10px; font-family:Georgia,serif; color:#e9cf8f;">احجز استشارتك</h3>
+                <input type="text" name="name" placeholder="الاسم" required>
+                <input type="tel" name="phone" placeholder="رقم الهاتف" required>
+                <select name="case_type" required>
+                    <option value="" disabled selected>نوع القضية</option>
+                    <option value="مدني">مدني</option><option value="تجاري">تجاري</option><option value="عمالي">عمالي</option><option value="أحوال شخصية">أحوال شخصية</option><option value="جنائي">جنائي</option><option value="أخرى">أخرى</option>
+                </select>
+                <textarea name="message" rows="3" placeholder="نبذة عن الموضوع"></textarea>
+                <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">
+                <div class="form-actions">
+                    <button type="submit" class="cta" style="animation:none; margin-top:0; min-height:42px;">إرسال الطلب</button>
+                    <button type="button" id="book-close">إلغاء</button>
+                </div>
+            </form>
         </dialog>
     </section>
 
@@ -150,6 +168,7 @@ dialog button { margin-top: 12px; padding: 8px 26px; border: 1px solid rgb(216 1
             <div class="stat"><div class="stat-value">٢٥+</div><div class="stat-label">سنة خبرة</div></div>
             <div class="stat"><div class="stat-value">٢٠٠٠+</div><div class="stat-label">قضية</div></div>
             <div class="stat"><div class="stat-value">١٠٠٠٠+</div><div class="stat-label">استشارة</div></div>
+            
         </div>
         <div class="caption">أرقام تجريبية للعرض فقط، تُستبدل بأرقام المؤسسة الحقيقية.</div>
     </section>
@@ -161,6 +180,7 @@ dialog button { margin-top: 12px; padding: 8px 26px; border: 1px solid rgb(216 1
             <div class="row"><span class="row-num">2.</span><div><div class="row-name">متابعة القضايا</div><div class="row-detail">متابعة مستمرة لسير القضية وتحديثاتها أولًا بأول.</div></div></div>
             <div class="row"><span class="row-num">3.</span><div><div class="row-name">صياغة العقود والمذكرات</div><div class="row-detail">صياغة ومراجعة دقيقة تحمي موقفك القانوني.</div></div></div>
             <div class="row"><span class="row-num">4.</span><div><div class="row-name">الترافع أمام المحاكم</div><div class="row-detail">تمثيل قانوني أمام المحاكم والجهات المختصة.</div></div></div>
+            
         </div>
     </section>
 
@@ -171,6 +191,7 @@ dialog button { margin-top: 12px; padding: 8px 26px; border: 1px solid rgb(216 1
             <div class="row"><div><div class="row-name">حكم محكمة لصالح عميل في نزاع تجاري</div><div class="row-detail">تجريبي · نزاع على عقد توريد بقيمة كبيرة، انتهى بحكم نهائي لصالح العميل.</div></div></div>
             <div class="row"><div><div class="row-name">تسوية ودية في قضية عمالية</div><div class="row-detail">تجريبي · تفاوض وتسوية حفظت حقوق العميل دون التقاضي.</div></div></div>
             <div class="row"><div><div class="row-name">صياغة ومراجعة عقود شركة ناشئة</div><div class="row-detail">تجريبي · منظومة عقود تأسيس وتشغيل كاملة لشركة ناشئة.</div></div></div>
+            
         </div>
     </section>
 
